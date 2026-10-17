@@ -14,7 +14,6 @@ class BudgetChatController extends Controller
 {
     public function store(Request $request, Budget $budget)
     {
-        dd('hola');
         $messages = $request->input('messages', []);
 
         $lastMessage = collect($messages)->last();
