@@ -30,7 +30,6 @@ Route::middleware(['guest'])->group(function () {
     Route::get('/auth/login', [LoginController::class, 'index'])->name('login');
     Route::post('/auth/login', [LoginController::class, 'store'])->name('login.store');
     
-    Route::post('/auth/logout', [LogoutController::class, 'store'])->name('logout.store');
     
     Route::get('/auth/forgot-password', [ForgotPasswordController::class, 'index'])->name('password.request');
     Route::post('/auth/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
@@ -39,6 +38,7 @@ Route::middleware(['guest'])->group(function () {
     Route::get('/auth/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
 });
 
+Route::post('/auth/logout', [LogoutController::class, 'store'])->name('logout.store');
 
 Route::get('/email/verify/{id}/{hash}', function(EmailVerificationRequest $request) {
     $request->fulfill();
