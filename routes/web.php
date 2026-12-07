@@ -35,7 +35,7 @@ Route::middleware(['guest'])->group(function () {
     Route::post('/auth/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
     
     Route::get('/auth/reset-password/{token}', [ResetPasswordController::class, 'index'])->name('password.reset');
-    Route::get('/auth/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
+    Route::post('/auth/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
 });
 
 Route::post('/auth/logout', [LogoutController::class, 'store'])->name('logout.store');
