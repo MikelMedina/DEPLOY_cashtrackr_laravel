@@ -28,7 +28,7 @@
     <header class="bg-purple-950 py-5 ">
         <div class="max-w-6xl mx-auto flex flex-col items-center lg:flex-row lg:justify-between">
             <div class="w-full max-w-100">
-                <a href="">
+                <a href={{ route('dashboard') }}>
                     <img src="{{ asset('img/logo.svg') }}" alt="Imagen login de usuarios">
                 </a>
             </div>
